@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ match.home_team }} — {{ match.away_team }} — ФК «Південний Буг»{% endblock %}
+
+{% block content %}
+<section class="relative bg-slate-950 text-white border-b-4 border-amber-400 overflow-hidden">
+    <img src="{% static 'img/stadium-hero.jpg' %}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-25" aria-hidden="true">
+    <div class="absolute inset-0 masthead-scrim"></div>
+
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <a href="{% url 'match_list' %}" class="inline-flex items-center text-xs font-bold uppercase tracking-wider text-amber-400 hover:text-amber-300 mb-6">
+            &larr; Увесь календар
+        </a>
+
+        <div class="border border-slate-700 bg-slate-950/85">
+            <div class="px-6 py-3 bg-blue-950 border-b border-slate-700 flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-wider">
+                <span class="font-bold text-amber-400">Сезон {{ match.season.name }} · {{ match.tournament_stage }}</span>
+                <span class="text-slate-300 font-semibold">{{ match.get_status_display }}</span>
+            </div>
+
+            <h1 class="sr-only">{{ match.home_team }} — {{ match.away_team }}</h1>
+
+            <div class="p-6 sm:p-10 grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-6 text-center">
+                <div>
+                    <p class="text-[11px] uppercase tracking-widest text-slate-400 mb-1">Господарі</p>
+                    <p class="font-display text-2xl sm:text-4xl font-bold uppercase tracking-tight text-white">
+                        {{ match.home_team }}
+                    </p>
+                </div>
+
+                <div class="mx-auto px-6 py-3 bg-slate-900 border-2 border-amber-400 text-amber-400 font-display text-4xl sm:text-5xl font-bold tracking-wider tabular-nums">
+                    {% if match.status == 'finished' and match.team_score is not None and match.opponent_score is not None %}
+                        {{ match.home_score }}:{{ match.away_score }}
+                    {% else %}
+                        VS
+                    {% endif %}
+                </div>
+
+                <div>
+                    <p class="text-[11px] uppercase tracking-widest text-slate-400 mb-1">Гості</p>
+                    <p class="font-display text-2xl sm:text-4xl font-bold uppercase tracking-tight text-white">
+                        {{ match.away_team }}
+                    </p>
+                </div>
+            </div>
+
+            {% if match.status == 'scheduled' %}
+            <div data-match-date="{{ match.match_date|date:'c' }}" class="px-6 pb-8 max-w-md mx-auto">
+                <p class="text-center font-display text-xs font-bold uppercase tracking-widest text-amber-400 mb-3">
+                    До стартового свистка
+                </p>
+                <div data-countdown-grid class="grid grid-cols-4 gap-2 text-center">
+                    <div class="bg-slate-900 border border-slate-700 py-2.5">
+                        <span data-countdown-days class="block font-display text-2xl font-bold text-amber-400 tabular-nums">00</span>
+                        <span class="text-[10px] uppercase text-slate-400">днів</span>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-700 py-2.5">
+                        <span data-countdown-hours class="block font-display text-2xl font-bold text-amber-400 tabular-nums">00</span>
+                        <span class="text-[10px] uppercase text-slate-400">годин</span>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-700 py-2.5">
+                        <span data-countdown-minutes class="block font-display text-2xl font-bold text-amber-400 tabular-nums">00</span>
+                        <span class="text-[10px] uppercase text-slate-400">хвилин</span>
+                    </div>
+                    <div class="bg-slate-900 border border-slate-700 py-2.5">
+                        <span data-countdown-seconds class="block font-display text-2xl font-bold text-amber-400 tabular-nums">00</span>
+                        <span class="text-[10px] uppercase text-slate-400">секунд</span>
+                    </div>
+                </div>
+                <p data-countdown-live class="hidden text-center py-2.5 bg-slate-900 border border-amber-400/50 text-amber-400 text-xs font-bold uppercase tracking-wider">
+                    Матч уже розпочався
+                </p>
+            </div>
+            {% endif %}
+
+            <dl class="grid grid-cols-1 sm:grid-cols-3 border-t border-slate-800 divide-y sm:divide-y-0 sm:divide-x divide-slate-800 text-sm">
+                <div class="px-6 py-4">
+                    <dt class="text-[11px] uppercase tracking-wider text-slate-400">Дата та час</dt>
+                    <dd class="mt-1 font-semibold text-white tabular-nums">{{ match.match_date|date:"d.m.Y · H:i" }}</dd>
+                </div>
+                <div class="px-6 py-4">
+                    <dt class="text-[11px] uppercase tracking-wider text-slate-400">Стадіон</dt>
+                    <dd class="mt-1 font-semibold text-white">{{ match.stadium }}</dd>
+                </div>
+                <div class="px-6 py-4">
+                    <dt class="text-[11px] uppercase tracking-wider text-slate-400">Підсумок / статус</dt>
+                    <dd class="mt-1 font-semibold {% if match.result_code == 'win' %}text-emerald-400{% elif match.result_code == 'draw' %}text-amber-400{% elif match.result_code == 'loss' %}text-rose-400{% else %}text-white{% endif %}">
+                        {% if match.result_label %}{{ match.result_label }}{% else %}{% if match.is_home %}Домашній поєдинок{% else %}Виїзний поєдинок{% endif %}{% endif %}
+                    </dd>
+                </div>
+            </dl>
+        </div>
+    </div>
+</section>
+
+<section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+    <div class="bg-white border border-slate-200 p-6 sm:p-8">
+        <h2 class="font-display text-2xl font-bold uppercase tracking-tight text-slate-900 pb-2.5 border-b-2 border-slate-900">
+            Огляд матчу
+        </h2>
+        {% if match.summary %}
+        <div class="mt-5 space-y-4 text-slate-700 leading-relaxed max-w-3xl">
+            {{ match.summary|linebreaks }}
+        </div>
+        {% else %}
+        <p class="mt-5 text-slate-500 text-sm">
+            Текстовий звіт буде опубліковано після фінального свистка.
+        </p>
+        {% endif %}
+    </div>
+</section>
+
+{% if related_articles %}
+<section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+    <h2 class="font-display text-2xl font-bold uppercase tracking-tight text-slate-900 pb-2.5 border-b-2 border-slate-900">
+        Публікації до матчу
+    </h2>
+    <div class="mt-4 bg-white border border-slate-200 divide-y divide-slate-200">
+        {% for article in related_articles %}
+        <article class="p-5 hover:bg-slate-50 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+                <div class="flex items-center gap-3 text-xs">
+                    <span class="font-bold uppercase tracking-wider text-amber-600">{{ article.get_category_display }}</span>
+                    <time datetime="{{ article.published_at|date:'c' }}" class="text-slate-500">{{ article.published_at|date:"d.m.Y" }}</time>
+                </div>
+                <h3 class="mt-1 font-display text-lg font-bold uppercase text-slate-900">
+                    <a href="{% url 'news_detail' article.slug %}" class="hover:text-blue-950">{{ article.title }}</a>
+                </h3>
+                <p class="mt-1 text-sm text-slate-600">{{ article.summary }}</p>
+            </div>
+            <a href="{% url 'news_detail' article.slug %}" class="shrink-0 font-display text-xs font-bold uppercase tracking-wider text-blue-950 hover:text-amber-600">
+                Читати &rarr;
+            </a>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

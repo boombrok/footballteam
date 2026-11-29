@@ -1,0 +1,161 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ФК «Південний Буг» — Миколаїв{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Офіційний сайт футбольного клубу «Південний Буг» (м. Миколаїв): склад команди, календар матчів, новини та історія клубу.{% endblock %}">
+    <link rel="icon" type="image/png" href="{% static 'img/logo.png' %}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.4" defer></script>
+    <link rel="stylesheet" href="{% static 'css/custom.css' %}">
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
+    <div class="bg-slate-950 text-slate-400 border-b border-slate-800/80 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
+            <p class="truncate">
+                <span class="text-amber-400 font-semibold">МИКОЛАЇВ</span>
+                <span class="mx-2 text-slate-600">|</span>
+                <span>Центральний міський стадіон, верхнє поле</span>
+            </p>
+            <p class="hidden sm:block uppercase tracking-wider text-[11px] text-slate-400 shrink-0">
+                Аматорська ліга · Кубок області
+            </p>
+        </div>
+    </div>
+
+    {% with url_name=request.resolver_match.url_name %}
+    <header class="sticky top-0 z-40 bg-blue-950 border-b-[3px] border-amber-400 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-[72px]">
+                <a href="{% url 'home' %}" class="flex items-center gap-3 group">
+                    <img
+                        src="{% static 'img/logo.png' %}"
+                        alt="Емблема ФК «Південний Буг»"
+                        class="w-10 h-10 object-contain shrink-0"
+                    >
+                    <span class="flex flex-col leading-none">
+                        <span class="font-display text-xl sm:text-2xl font-bold uppercase tracking-wide text-white group-hover:text-amber-400 transition-colors">
+                            ФК «Південний Буг»
+                        </span>
+                        <span class="text-[11px] uppercase tracking-[0.18em] text-slate-300 mt-0.5">
+                            Миколаїв · 2018
+                        </span>
+                    </span>
+                </a>
+
+                <nav aria-label="Головна навігація" class="hidden md:flex items-stretch h-full">
+                    <a href="{% url 'home' %}" class="inline-flex items-center px-4 font-display text-sm font-semibold uppercase tracking-wider border-b-[3px] -mb-[3px] transition-colors {% if url_name == 'home' %}border-amber-400 text-amber-400 bg-slate-900/40{% else %}border-transparent text-slate-200 hover:text-white hover:border-slate-500{% endif %}">
+                        Головна
+                    </a>
+                    <a href="{% url 'squad_list' %}" class="inline-flex items-center px-4 font-display text-sm font-semibold uppercase tracking-wider border-b-[3px] -mb-[3px] transition-colors {% if url_name == 'squad_list' or url_name == 'player_detail' %}border-amber-400 text-amber-400 bg-slate-900/40{% else %}border-transparent text-slate-200 hover:text-white hover:border-slate-500{% endif %}">
+                        Склад
+                    </a>
+                    <a href="{% url 'match_list' %}" class="inline-flex items-center px-4 font-display text-sm font-semibold uppercase tracking-wider border-b-[3px] -mb-[3px] transition-colors {% if url_name == 'match_list' or url_name == 'match_detail' %}border-amber-400 text-amber-400 bg-slate-900/40{% else %}border-transparent text-slate-200 hover:text-white hover:border-slate-500{% endif %}">
+                        Матчі
+                    </a>
+                    <a href="{% url 'news_list' %}" class="inline-flex items-center px-4 font-display text-sm font-semibold uppercase tracking-wider border-b-[3px] -mb-[3px] transition-colors {% if url_name == 'news_list' or url_name == 'news_detail' %}border-amber-400 text-amber-400 bg-slate-900/40{% else %}border-transparent text-slate-200 hover:text-white hover:border-slate-500{% endif %}">
+                        Новини
+                    </a>
+                    <a href="{% url 'history' %}" class="inline-flex items-center px-4 font-display text-sm font-semibold uppercase tracking-wider border-b-[3px] -mb-[3px] transition-colors {% if url_name == 'history' %}border-amber-400 text-amber-400 bg-slate-900/40{% else %}border-transparent text-slate-200 hover:text-white hover:border-slate-500{% endif %}">
+                        Історія
+                    </a>
+                </nav>
+
+                <button
+                    id="mobile-menu-toggle"
+                    type="button"
+                    aria-controls="mobile-menu"
+                    aria-expanded="false"
+                    aria-label="Відкрити меню навігації"
+                    class="md:hidden inline-flex items-center justify-center p-2 text-slate-200 hover:text-amber-400 border border-slate-700 focus:outline-none focus:border-amber-400"
+                >
+                    <svg id="menu-icon-open" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="square" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="square" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <nav id="mobile-menu" aria-label="Мобільна навігація" class="hidden md:hidden border-t border-slate-800 bg-slate-900">
+            <div class="divide-y divide-slate-800">
+                <a href="{% url 'home' %}" class="block px-5 py-3.5 font-display text-sm uppercase tracking-wider {% if url_name == 'home' %}text-amber-400 bg-blue-950/70 border-l-4 border-amber-400{% else %}text-slate-200 hover:bg-slate-800{% endif %}">
+                    Головна
+                </a>
+                <a href="{% url 'squad_list' %}" class="block px-5 py-3.5 font-display text-sm uppercase tracking-wider {% if url_name == 'squad_list' or url_name == 'player_detail' %}text-amber-400 bg-blue-950/70 border-l-4 border-amber-400{% else %}text-slate-200 hover:bg-slate-800{% endif %}">
+                    Склад
+                </a>
+                <a href="{% url 'match_list' %}" class="block px-5 py-3.5 font-display text-sm uppercase tracking-wider {% if url_name == 'match_list' or url_name == 'match_detail' %}text-amber-400 bg-blue-950/70 border-l-4 border-amber-400{% else %}text-slate-200 hover:bg-slate-800{% endif %}">
+                    Матчі
+                </a>
+                <a href="{% url 'news_list' %}" class="block px-5 py-3.5 font-display text-sm uppercase tracking-wider {% if url_name == 'news_list' or url_name == 'news_detail' %}text-amber-400 bg-blue-950/70 border-l-4 border-amber-400{% else %}text-slate-200 hover:bg-slate-800{% endif %}">
+                    Новини
+                </a>
+                <a href="{% url 'history' %}" class="block px-5 py-3.5 font-display text-sm uppercase tracking-wider {% if url_name == 'history' %}text-amber-400 bg-blue-950/70 border-l-4 border-amber-400{% else %}text-slate-200 hover:bg-slate-800{% endif %}">
+                    Історія
+                </a>
+            </div>
+        </nav>
+    </header>
+    {% endwith %}
+
+    <main class="flex-1">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="bg-slate-900 text-slate-300 border-t-4 border-amber-400 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-slate-800">
+                <div class="md:col-span-5">
+                    <div class="flex items-center gap-3">
+                        <img
+                            src="{% static 'img/logo.png' %}"
+                            alt="Емблема ФК «Південний Буг»"
+                            class="w-9 h-9 object-contain shrink-0"
+                        >
+                        <div>
+                            <p class="font-display text-xl font-bold uppercase tracking-wide text-white">ФК «Південний Буг»</p>
+                            <p class="text-xs text-slate-400">Миколаїв · Заснований у 2018 році</p>
+                        </div>
+                    </div>
+                    <p class="mt-4 text-sm text-slate-400 leading-relaxed max-w-md">
+                        Миколаївський футбольний клуб, учасник Аматорської ліги та Кубка Миколаївської області.
+                    </p>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h2 class="font-display text-sm font-semibold uppercase tracking-wider text-amber-400 mb-3">Навігація</h2>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="{% url 'home' %}" class="hover:text-white transition-colors">Головна</a></li>
+                        <li><a href="{% url 'squad_list' %}" class="hover:text-white transition-colors">Склад і тренери</a></li>
+                        <li><a href="{% url 'match_list' %}" class="hover:text-white transition-colors">Календар і результати</a></li>
+                        <li><a href="{% url 'news_list' %}" class="hover:text-white transition-colors">Новини</a></li>
+                        <li><a href="{% url 'history' %}" class="hover:text-white transition-colors">Історія та трофеї</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4">
+                    <h2 class="font-display text-sm font-semibold uppercase tracking-wider text-amber-400 mb-3">Стадіон</h2>
+                    <p class="text-sm font-semibold text-white">Центральний міський стадіон, верхнє поле</p>
+                    <p class="text-sm text-slate-400 mt-1">вул. Спортивна, 1/1, м. Миколаїв</p>
+                    <p class="text-xs text-slate-500 mt-3 uppercase tracking-wider">Клубні кольори: темно-синій / золотий</p>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-500">
+                <p>&copy; {% now "Y" %} ФК «Південний Буг» (Миколаїв).</p>
+                <p>Офіційний вебресурс клубу</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{% static 'js/main.js' %}" defer></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ player.full_name }} (#{{ player.squad_number }}) — ФК «Південний Буг»{% endblock %}
+
+{% block content %}
+<section class="relative bg-slate-900 text-white border-b-4 border-amber-400 overflow-hidden">
+    <img src="{% static 'img/stadium-hero.jpg' %}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-20" aria-hidden="true">
+    <div class="absolute inset-0 masthead-scrim"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <a href="{% url 'squad_list' %}" class="inline-flex items-center text-xs font-bold uppercase tracking-wider text-amber-400 hover:text-amber-300 mb-6">
+            &larr; Повернутися до складу
+        </a>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-4">
+                <div class="relative aspect-[4/4] max-w-xs mx-auto lg:mx-0 bg-slate-950 border border-slate-700 kit-grid-pattern flex items-center justify-center overflow-hidden">
+                    {% if player.photo %}
+                    <img src="{{ player.photo.url }}" alt="{{ player.full_name }}" class="w-full h-full object-cover">
+                    {% else %}
+                    <span class="absolute -right-2 -bottom-4 font-display text-[140px] font-bold text-white/[0.05] leading-none select-none tabular-nums">
+                        {{ player.squad_number }}
+                    </span>
+                    <svg viewBox="0 0 120 110" class="w-40 h-40" fill="none" aria-hidden="true">
+                        <path d="M36 16L14 30L24 49L34 43V96H86V43L96 49L106 30L84 16L72 23H48L36 16Z" fill="{% if player.position == 'GK' %}#064E3B{% else %}#172554{% endif %}" stroke="#FBBF24" stroke-width="2.2"/>
+                        <path d="M48 23C52 29 68 29 72 23" stroke="#FBBF24" stroke-width="2.2"/>
+                        <line x1="34" y1="90" x2="86" y2="90" stroke="#FBBF24" stroke-width="2.5"/>
+                        <text x="60" y="69" text-anchor="middle" fill="#FBBF24" font-family="Oswald, sans-serif" font-size="30" font-weight="700">{{ player.squad_number }}</text>
+                    </svg>
+                    {% endif %}
+                    <span class="absolute top-0 left-0 bg-amber-400 text-slate-950 font-display text-2xl font-bold px-3.5 py-1.5 tabular-nums">
+                        #{{ player.squad_number }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="lg:col-span-8">
+                <div class="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-wider">
+                    <span class="bg-amber-400 text-slate-950 px-2.5 py-1">{{ player.get_position_display }}</span>
+                    {% if player.is_captain %}
+                    <span class="border border-amber-400 text-amber-400 px-2.5 py-1">Капітан команди</span>
+                    {% endif %}
+                </div>
+
+                <h1 class="mt-3 font-display text-4xl sm:text-5xl font-bold uppercase tracking-tight">
+                    {{ player.first_name }} {{ player.last_name }}
+                </h1>
+
+                <dl class="mt-6 grid grid-cols-2 sm:grid-cols-4 border border-slate-700 bg-slate-950/70 divide-y sm:divide-y-0 sm:divide-x divide-slate-800">
+                    <div class="p-4">
+                        <dt class="text-[11px] uppercase tracking-wider text-slate-400">Вік</dt>
+                        <dd class="mt-1 font-display text-xl font-bold text-white">{{ player.age_display }}</dd>
+                    </div>
+                    <div class="p-4">
+                        <dt class="text-[11px] uppercase tracking-wider text-slate-400">Дата народження</dt>
+                        <dd class="mt-1 font-display text-lg font-bold text-white tabular-nums">{{ player.birth_date|date:"d.m.Y" }}</dd>
+                    </div>
+                    <div class="p-4">
+                        <dt class="text-[11px] uppercase tracking-wider text-slate-400">Зріст</dt>
+                        <dd class="mt-1 font-display text-xl font-bold text-white tabular-nums">{{ player.height_cm }} см</dd>
+                    </div>
+                    <div class="p-4">
+                        <dt class="text-[11px] uppercase tracking-wider text-slate-400">Вага</dt>
+                        <dd class="mt-1 font-display text-xl font-bold text-white tabular-nums">{{ player.weight_kg }} кг</dd>
+                    </div>
+                </dl>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-2 sm:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-slate-200 text-center">
+            <div class="py-5 px-3">
+                <p class="font-display text-3xl font-bold text-slate-900 tabular-nums">{{ player.matches_played }}</p>
+                <p class="mt-1 text-xs uppercase tracking-wider text-slate-500">Зіграні матчі</p>
+            </div>
+            <div class="py-5 px-3">
+                <p class="font-display text-3xl font-bold text-blue-950 tabular-nums">{{ player.goals }}</p>
+                <p class="mt-1 text-xs uppercase tracking-wider text-slate-500">Забиті голи</p>
+            </div>
+            <div class="py-5 px-3">
+                <p class="font-display text-3xl font-bold text-slate-900 tabular-nums">{{ player.assists }}</p>
+                <p class="mt-1 text-xs uppercase tracking-wider text-slate-500">Гольові передачі</p>
+            </div>
+            <div class="py-5 px-3">
+                <p class="font-display text-3xl font-bold text-amber-600 tabular-nums">{{ player.yellow_cards }}</p>
+                <p class="mt-1 text-xs uppercase tracking-wider text-slate-500">Жовті картки</p>
+            </div>
+            <div class="py-5 px-3 col-span-2 sm:col-span-1">
+                <p class="font-display text-3xl font-bold text-rose-700 tabular-nums">{{ player.red_cards }}</p>
+                <p class="mt-1 text-xs uppercase tracking-wider text-slate-500">Червоні картки</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-7">
+            <h2 class="font-display text-2xl font-bold uppercase tracking-tight text-slate-900 pb-2.5 border-b-2 border-slate-900">
+                Профіль гравця
+            </h2>
+            {% if player.bio %}
+            <p class="mt-5 text-slate-700 text-base leading-relaxed">
+                {{ player.bio }}
+            </p>
+            {% else %}
+            <p class="mt-5 text-slate-500 text-sm">
+                Детальна біографія гравця оновлюється пресслужбою клубу.
+            </p>
+            {% endif %}
+        </div>
+
+        {% if related_articles %}
+        <div class="lg:col-span-5">
+            <h2 class="font-display text-2xl font-bold uppercase tracking-tight text-slate-900 pb-2.5 border-b-2 border-slate-900">
+                Згадки у новинах
+            </h2>
+            <div class="mt-4 bg-white border border-slate-200 divide-y divide-slate-200">
+                {% for article in related_articles %}
+                <article class="p-4 hover:bg-slate-50 transition-colors">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-bold uppercase tracking-wider text-amber-600">{{ article.get_category_display }}</span>
+                        <time datetime="{{ article.published_at|date:'c' }}" class="text-slate-500">{{ article.published_at|date:"d.m.Y" }}</time>
+                    </div>
+                    <h3 class="mt-1.5 font-display text-base font-bold uppercase leading-snug text-slate-900">
+                        <a href="{% url 'news_detail' article.slug %}" class="hover:text-blue-950">{{ article.title }}</a>
+                    </h3>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

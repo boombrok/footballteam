@@ -1,0 +1,69 @@
+{% if players %}
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    {% for player in players %}
+    <a href="{% url 'player_detail' player.pk %}" class="group bg-white border border-slate-200 hover:border-slate-900 transition-colors flex flex-col">
+        <div class="relative aspect-[4/3] bg-slate-900 kit-grid-pattern overflow-hidden border-b border-slate-200">
+            {% if player.photo %}
+            <img src="{{ player.photo.url }}" alt="{{ player.full_name }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            {% else %}
+            <div class="w-full h-full flex items-center justify-center relative">
+                <span class="absolute right-3 bottom-1 font-display text-7xl font-bold text-white/[0.06] leading-none select-none tabular-nums">
+                    {{ player.squad_number }}
+                </span>
+                <svg viewBox="0 0 120 110" class="w-28 h-28 drop-shadow" fill="none" aria-hidden="true">
+                    <path d="M36 16L14 30L24 49L34 43V96H86V43L96 49L106 30L84 16L72 23H48L36 16Z" fill="{% if player.position == 'GK' %}#064E3B{% else %}#172554{% endif %}" stroke="#FBBF24" stroke-width="2.2"/>
+                    <path d="M48 23C52 29 68 29 72 23" stroke="#FBBF24" stroke-width="2.2"/>
+                    <line x1="34" y1="90" x2="86" y2="90" stroke="#FBBF24" stroke-width="2.5"/>
+                    <text x="60" y="69" text-anchor="middle" fill="#FBBF24" font-family="Oswald, sans-serif" font-size="30" font-weight="700">{{ player.squad_number }}</text>
+                </svg>
+            </div>
+            {% endif %}
+
+            <span class="absolute top-0 left-0 bg-amber-400 text-slate-950 font-display text-lg font-bold px-3 py-1 tabular-nums leading-none">
+                {{ player.squad_number }}
+            </span>
+
+            {% if player.is_captain %}
+            <span class="absolute top-0 right-0 bg-slate-950 text-amber-400 border-b border-l border-amber-400/70 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider">
+                Капітан
+            </span>
+            {% endif %}
+        </div>
+
+        <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-600">
+                    {{ player.get_position_display }}
+                </p>
+                <h3 class="mt-0.5 font-display text-xl font-bold uppercase tracking-tight text-slate-900 group-hover:text-blue-950">
+                    {{ player.first_name }} {{ player.last_name }}
+                </h3>
+                <p class="text-xs text-slate-500 mt-1">
+                    {{ player.age_display }} · {{ player.height_cm }} см · {{ player.weight_kg }} кг
+                </p>
+            </div>
+
+            <div class="grid grid-cols-3 divide-x divide-slate-200 mt-4 pt-3 border-t border-slate-200 text-center">
+                <div>
+                    <p class="font-display text-base font-bold text-slate-900 tabular-nums">{{ player.matches_played }}</p>
+                    <p class="text-[10px] uppercase tracking-wider text-slate-500">Матчі</p>
+                </div>
+                <div>
+                    <p class="font-display text-base font-bold text-blue-950 tabular-nums">{{ player.goals }}</p>
+                    <p class="text-[10px] uppercase tracking-wider text-slate-500">Голи</p>
+                </div>
+                <div>
+                    <p class="font-display text-base font-bold text-slate-700 tabular-nums">{{ player.assists }}</p>
+                    <p class="text-[10px] uppercase tracking-wider text-slate-500">Асисти</p>
+                </div>
+            </div>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="bg-white border border-slate-200 p-10 text-center">
+    <p class="font-display text-xl font-bold uppercase text-slate-900">Гравців за вашим запитом не знайдено</p>
+    <p class="text-sm text-slate-500 mt-1">Спробуйте обрати іншу позицію або змінити пошуковий запит.</p>
+</div>
+{% endif %}

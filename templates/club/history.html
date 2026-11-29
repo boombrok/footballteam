@@ -1,0 +1,181 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Історія клубу та трофеї — ФК «Південний Буг»{% endblock %}
+
+{% block content %}
+<section class="relative bg-slate-900 text-white border-b-4 border-amber-400 overflow-hidden">
+    <img src="{% static 'img/club-pitch.jpg' %}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-30" aria-hidden="true">
+    <div class="absolute inset-0 masthead-scrim"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <h1 class="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight">
+            Історія ФК «Південний Буг»
+        </h1>
+        <p class="mt-3 text-slate-300 text-sm sm:text-base max-w-2xl">
+            Хроніка миколаївського клубу від заснування у 2018 році до перемог у Кубку області та виступів в Аматорській лізі.
+        </p>
+    </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-8 bg-white border border-slate-200 p-6 sm:p-9 space-y-5 text-slate-700 leading-relaxed">
+            <h2 class="font-display text-2xl font-bold uppercase tracking-tight text-slate-900 pb-2.5 border-b-2 border-slate-900">
+                Від місцевої ініціативи до регіонального лідера
+            </h2>
+            <p>
+                Футбольний клуб «Південний Буг» засновано навесні 2018 року в Миколаєві вихованцями місцевих спортивних шкіл та небайдужими вболівальниками. Метою проєкту стало створення самобутньої міської команди з послідовною тренувальною роботою та опорою на власні кадри.
+            </p>
+            <p>
+                Назва клубу пов'язана з головною річкою краю — Південним Бугом. Від першого офіційного сезону домашнім майданчиком команди стало верхнє поле Центрального міського стадіону в Миколаєві, де клуб традиційно приймає суперників у чемпіонаті та кубкових турнірах.
+            </p>
+            <p>
+                Новий етап розвитку розпочався у 2023 році з приходом головного тренера Олександра Кравченка. Команда оновила ігрову модель, поєднала досвідчених миколаївських виконавців із випускниками ДЮСШ, двічі поспіль виграла Кубок Миколаївської області та закріпилася в Аматорській лізі.
+            </p>
+
+            <div class="pt-4 border-t border-slate-200">
+                <h3 class="font-display text-lg font-bold uppercase tracking-tight text-slate-900 mb-4">
+                    Ключові віхи
+                </h3>
+                <ol class="border-l-2 border-blue-950 pl-5 space-y-4 text-sm">
+                    <li>
+                        <span class="font-display text-base font-bold text-amber-600">2018</span>
+                        <span class="mx-2 text-slate-300">—</span>
+                        <span>Заснування ФК «Південний Буг» у Миколаєві та дебют у першості області.</span>
+                    </li>
+                    <li>
+                        <span class="font-display text-base font-bold text-amber-600">2023</span>
+                        <span class="mx-2 text-slate-300">—</span>
+                        <span>Призначення Олександра Кравченка головним тренером, оновлення структури клубу.</span>
+                    </li>
+                    <li>
+                        <span class="font-display text-base font-bold text-amber-600">2024</span>
+                        <span class="mx-2 text-slate-300">—</span>
+                        <span>Перший Кубок Миколаївської області (фінал 2:1 проти ФК «Первомайськ») та бронза чемпіонату.</span>
+                    </li>
+                    <li>
+                        <span class="font-display text-base font-bold text-amber-600">2025</span>
+                        <span class="mx-2 text-slate-300">—</span>
+                        <span>Захист Кубка області у фіналі проти СК «Таврія-Нова» (3:0) і вихід на стабільний рівень в Аматорській лізі.</span>
+                    </li>
+                </ol>
+            </div>
+        </div>
+
+        <aside class="lg:col-span-4 space-y-6">
+            <div class="bg-slate-900 text-white border border-slate-800">
+                <img src="{% static 'img/club-pitch.jpg' %}" alt="Верхнє поле Центрального стадіону" class="w-full h-44 object-cover border-b border-slate-800">
+                <div class="p-6">
+                    <h2 class="font-display text-sm font-bold uppercase tracking-wider text-amber-400">Довідка клубу</h2>
+                    <dl class="mt-4 divide-y divide-slate-800 text-sm">
+                        <div class="py-2.5 flex justify-between gap-4">
+                            <dt class="text-slate-400">Заснований</dt>
+                            <dd class="font-semibold text-white">2018</dd>
+                        </div>
+                        <div class="py-2.5 flex justify-between gap-4">
+                            <dt class="text-slate-400">Місто</dt>
+                            <dd class="font-semibold text-white">Миколаїв</dd>
+                        </div>
+                        <div class="py-2.5 flex justify-between gap-4">
+                            <dt class="text-slate-400">Арена</dt>
+                            <dd class="font-semibold text-white text-right">Центральний міський стадіон, верхнє поле</dd>
+                        </div>
+                        <div class="py-2.5 flex justify-between gap-4">
+                            <dt class="text-slate-400">Турніри</dt>
+                            <dd class="font-semibold text-white text-right">Аматорська ліга, Кубок області</dd>
+                        </div>
+                        <div class="pt-2.5 flex justify-between gap-4">
+                            <dt class="text-slate-400">Кольори</dt>
+                            <dd class="font-semibold text-amber-400">Темно-синій і золотий</dd>
+                        </div>
+                    </dl>
+                </div>
+            </div>
+        </aside>
+    </div>
+</section>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
+    <div class="pb-3 border-b-2 border-slate-900 mb-6">
+        <h2 class="font-display text-2xl font-bold uppercase tracking-tight text-slate-900">
+            Трофеї та досягнення
+        </h2>
+    </div>
+
+    {% if trophies %}
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        {% for trophy in trophies %}
+        <div class="bg-white border border-slate-200 flex flex-col">
+            <div class="bg-blue-950 text-white px-5 py-5 border-b-2 border-amber-400 flex items-center justify-between gap-4">
+                {% if trophy.image %}
+                <img src="{{ trophy.image.url }}" alt="{{ trophy.title }}" class="w-14 h-14 object-contain">
+                {% else %}
+                <svg viewBox="0 0 64 64" class="w-12 h-12 text-amber-400 shrink-0" fill="none" aria-hidden="true">
+                    <path d="M18 10H46V24C46 33.4 39.7 40 32 40C24.3 40 18 33.4 18 24V10Z" stroke="currentColor" stroke-width="2.4"/>
+                    <path d="M18 16H10C10 24 13.5 29 19 30M46 16H54C54 24 50.5 29 45 30" stroke="currentColor" stroke-width="2.2"/>
+                    <path d="M32 40V50M22 54H42L39.5 50H24.5L22 54Z" stroke="currentColor" stroke-width="2.4"/>
+                </svg>
+                {% endif %}
+                <span class="font-display text-3xl font-bold text-amber-400 tabular-nums">
+                    {{ trophy.year_won }}
+                </span>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                    <p class="text-[11px] font-bold uppercase tracking-wider text-amber-600">{{ trophy.competition }}</p>
+                    <h3 class="mt-1 font-display text-lg font-bold uppercase text-slate-900">{{ trophy.title }}</h3>
+                    {% if trophy.description %}
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">{{ trophy.description }}</p>
+                    {% endif %}
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-slate-200 space-y-1 text-xs text-slate-500">
+                    {% if trophy.season %}
+                    <p>Сезон: <strong class="text-slate-800">{{ trophy.season.name }}</strong></p>
+                    {% endif %}
+                    {% if trophy.head_coach %}
+                    <p>Тренер: <strong class="text-slate-800">{{ trophy.head_coach.full_name }}</strong></p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+</section>
+
+{% if coaches %}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14">
+    <div class="pb-3 border-b-2 border-slate-900 mb-6">
+        <h2 class="font-display text-2xl font-bold uppercase tracking-tight text-slate-900">
+            Тренерський штаб
+        </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        {% for coach in coaches %}
+        <div class="bg-white border border-slate-200 p-5 flex gap-4 items-start">
+            {% if coach.photo %}
+            <img src="{{ coach.photo.url }}" alt="{{ coach.full_name }}" class="w-16 h-16 object-cover shrink-0 border border-slate-200">
+            {% else %}
+            <div class="w-16 h-16 bg-slate-900 text-amber-400 border-b-4 border-amber-400 flex items-center justify-center font-display text-xl font-bold shrink-0">
+                {{ coach.first_name|slice:":1" }}{{ coach.last_name|slice:":1" }}
+            </div>
+            {% endif %}
+            <div class="min-w-0 flex-1">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-amber-600">{{ coach.get_role_display }}</p>
+                <h3 class="font-display text-lg font-bold uppercase text-slate-900">{{ coach.full_name }}</h3>
+                {% if coach.bio %}
+                <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">{{ coach.bio }}</p>
+                {% endif %}
+                <p class="mt-2.5 text-xs text-slate-500">
+                    {{ coach.license_level }} · Досвід {{ coach.experience_years }} р.
+                </p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}

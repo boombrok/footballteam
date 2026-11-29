@@ -1,0 +1,58 @@
+{% if matches %}
+<div class="bg-white border border-slate-200 divide-y divide-slate-200">
+    {% for match in matches %}
+    <a href="{% url 'match_detail' match.pk %}" class="group block px-4 sm:px-6 py-4 hover:bg-slate-50 transition-colors border-l-4 {% if match.status == 'finished' %}{% if match.result_code == 'win' %}border-emerald-600{% elif match.result_code == 'draw' %}border-amber-500{% else %}border-rose-600{% endif %}{% elif match.status == 'scheduled' %}border-blue-950{% else %}border-slate-400{% endif %}">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-3 lg:gap-4">
+            <div class="lg:col-span-3 flex flex-wrap lg:flex-col gap-x-3 gap-y-0.5 text-xs">
+                <time datetime="{{ match.match_date|date:'c' }}" class="font-bold text-slate-900 tabular-nums">
+                    {{ match.match_date|date:"d.m.Y · H:i" }}
+                </time>
+                <span class="text-slate-600">{{ match.tournament_stage }}</span>
+                <span class="text-slate-400">Сезон {{ match.season.name }}</span>
+            </div>
+
+            <div class="lg:col-span-6 grid grid-cols-[1fr_auto_1fr] items-center gap-3">
+                <span class="font-display text-base sm:text-lg font-bold uppercase text-right leading-tight {% if match.is_home %}text-blue-950{% else %}text-slate-800{% endif %}">
+                    {{ match.home_team }}
+                </span>
+
+                <span class="inline-flex items-center justify-center min-w-[4.5rem] px-3 py-1.5 bg-slate-900 text-amber-400 font-display text-lg font-bold tracking-wider tabular-nums group-hover:bg-blue-950 transition-colors">
+                    {% if match.status == 'finished' and match.team_score is not None and match.opponent_score is not None %}
+                        {{ match.home_score }}:{{ match.away_score }}
+                    {% else %}
+                        VS
+                    {% endif %}
+                </span>
+
+                <span class="font-display text-base sm:text-lg font-bold uppercase text-left leading-tight {% if not match.is_home %}text-blue-950{% else %}text-slate-800{% endif %}">
+                    {{ match.away_team }}
+                </span>
+            </div>
+
+            <div class="lg:col-span-3 flex items-center justify-between lg:flex-col lg:items-end gap-1 text-xs">
+                <span class="text-slate-500 truncate max-w-[70%] lg:max-w-full lg:text-right">
+                    {{ match.stadium }}
+                </span>
+                <div class="flex items-center gap-2">
+                    {% if match.status == 'finished' %}
+                    <span class="font-bold uppercase tracking-wider {% if match.result_code == 'win' %}text-emerald-700{% elif match.result_code == 'draw' %}text-amber-700{% else %}text-rose-700{% endif %}">
+                        {{ match.result_label }}
+                    </span>
+                    {% else %}
+                    <span class="font-bold uppercase tracking-wider text-blue-950">
+                        {{ match.get_status_display }}
+                    </span>
+                    {% endif %}
+                    <span class="text-slate-400 group-hover:text-slate-900">&rarr;</span>
+                </div>
+            </div>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% else %}
+<div class="bg-white border border-slate-200 p-10 text-center">
+    <p class="font-display text-xl font-bold uppercase text-slate-900">Матчів за обраними параметрами не знайдено</p>
+    <p class="text-sm text-slate-500 mt-1">Оберіть інший сезон або змініть фільтр статусу.</p>
+</div>
+{% endif %}

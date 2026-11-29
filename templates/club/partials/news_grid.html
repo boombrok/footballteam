@@ -1,0 +1,99 @@
+{% load static %}
+{% if page_obj.object_list %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for article in page_obj %}
+    <article class="group bg-white border border-slate-200 hover:border-slate-900 transition-colors flex flex-col">
+        <a href="{% url 'news_detail' article.slug %}" class="block aspect-[16/10] bg-slate-900 relative overflow-hidden border-b border-slate-200">
+            {% if article.image %}
+            <img src="{{ article.image.url }}" alt="{{ article.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            {% elif article.category == 'match_report' %}
+            <img src="{% static 'img/match-action.jpg' %}" alt="{{ article.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            {% elif article.category == 'club_news' %}
+            <img src="{% static 'img/club-pitch.jpg' %}" alt="{{ article.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            {% else %}
+            <img src="{% static 'img/stadium-hero.jpg' %}" alt="{{ article.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            {% endif %}
+            <span class="absolute bottom-0 left-0 bg-amber-400 text-slate-950 px-2.5 py-1 font-display text-[11px] font-bold uppercase tracking-wider">
+                {{ article.get_category_display }}
+            </span>
+        </a>
+
+        <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+                <time datetime="{{ article.published_at|date:'c' }}" class="text-xs text-slate-500 tabular-nums">
+                    {{ article.published_at|date:"d.m.Y · H:i" }}
+                </time>
+                <h2 class="mt-2 font-display text-xl font-bold uppercase leading-snug text-slate-900 group-hover:text-blue-950">
+                    <a href="{% url 'news_detail' article.slug %}">{{ article.title }}</a>
+                </h2>
+                <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                    {{ article.summary|truncatewords:22 }}
+                </p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs">
+                <a href="{% url 'news_detail' article.slug %}" class="font-bold uppercase tracking-wider text-blue-950 group-hover:text-amber-600">
+                    Читати &rarr;
+                </a>
+                {% if article.featured_player %}
+                <span class="text-slate-500">{{ article.featured_player.full_name }}</span>
+                {% elif article.related_match %}
+                <span class="text-slate-500">vs {{ article.related_match.opponent }}</span>
+                {% endif %}
+            </div>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+
+{% if page_obj.paginator.num_pages > 1 %}
+<nav aria-label="Навігація сторінками новин" class="mt-10 flex items-center justify-center gap-1.5 flex-wrap">
+    {% if page_obj.has_previous %}
+    <a
+        href="?{% if selected_category %}category={{ selected_category }}&{% endif %}page={{ page_obj.previous_page_number }}"
+        hx-get="{% url 'news_list' %}?{% if selected_category %}category={{ selected_category }}&{% endif %}page={{ page_obj.previous_page_number }}"
+        hx-target="#news-grid"
+        hx-swap="innerHTML show:window:top"
+        class="px-3.5 py-2 border border-slate-300 bg-white font-display text-xs font-bold uppercase tracking-wider text-slate-700 hover:border-slate-900 hover:text-slate-950 transition-colors"
+    >
+        &larr; Назад
+    </a>
+    {% endif %}
+
+    {% for num in page_obj.paginator.page_range %}
+        {% if num == page_obj.number %}
+        <span aria-current="page" class="px-3.5 py-2 bg-slate-900 border border-slate-900 text-amber-400 font-display text-xs font-bold tabular-nums">
+            {{ num }}
+        </span>
+        {% else %}
+        <a
+            href="?{% if selected_category %}category={{ selected_category }}&{% endif %}page={{ num }}"
+            hx-get="{% url 'news_list' %}?{% if selected_category %}category={{ selected_category }}&{% endif %}page={{ num }}"
+            hx-target="#news-grid"
+            hx-swap="innerHTML show:window:top"
+            class="px-3.5 py-2 border border-slate-300 bg-white font-display text-xs font-bold text-slate-700 hover:border-slate-900 hover:text-slate-950 transition-colors tabular-nums"
+        >
+            {{ num }}
+        </a>
+        {% endif %}
+    {% endfor %}
+
+    {% if page_obj.has_next %}
+    <a
+        href="?{% if selected_category %}category={{ selected_category }}&{% endif %}page={{ page_obj.next_page_number }}"
+        hx-get="{% url 'news_list' %}?{% if selected_category %}category={{ selected_category }}&{% endif %}page={{ page_obj.next_page_number }}"
+        hx-target="#news-grid"
+        hx-swap="innerHTML show:window:top"
+        class="px-3.5 py-2 border border-slate-300 bg-white font-display text-xs font-bold uppercase tracking-wider text-slate-700 hover:border-slate-900 hover:text-slate-950 transition-colors"
+    >
+        Далі &rarr;
+    </a>
+    {% endif %}
+</nav>
+{% endif %}
+{% else %}
+<div class="bg-white border border-slate-200 p-10 text-center">
+    <p class="font-display text-xl font-bold uppercase text-slate-900">У цій категорії поки що немає публікацій</p>
+    <p class="text-sm text-slate-500 mt-1">Оберіть іншу рубрику або перегляньте всі новини клубу.</p>
+</div>
+{% endif %}

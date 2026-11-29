@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Матчі — ФК «Південний Буг»{% endblock %}
+
+{% block content %}
+<section class="relative bg-slate-900 text-white border-b-4 border-amber-400 overflow-hidden">
+    <img src="{% static 'img/stadium-hero.jpg' %}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-25" aria-hidden="true">
+    <div class="absolute inset-0 masthead-scrim"></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <h1 class="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight">
+            Матч-центр: календар і результати
+        </h1>
+        <p class="mt-2 text-slate-300 text-sm max-w-2xl">
+            Усі офіційні зустрічі ФК «Південний Буг» в Аматорській лізі та Кубку Миколаївської області.
+        </p>
+    </div>
+</section>
+
+<div class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <form
+            id="match-filters"
+            method="get"
+            action="{% url 'match_list' %}"
+            class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 py-3"
+        >
+            <div class="flex flex-wrap items-center gap-1" role="radiogroup" aria-label="Фільтр за статусом">
+                <label class="cursor-pointer">
+                    <input
+                        type="radio"
+                        name="status"
+                        value="all"
+                        class="sr-only peer"
+                        {% if selected_status == 'all' %}checked{% endif %}
+                        hx-get="{% url 'match_list' %}"
+                        hx-target="#match-list"
+                        hx-include="#match-filters"
+                        hx-trigger="change"
+                    >
+                    <span class="inline-block px-3.5 py-2 font-display text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-slate-600 peer-checked:border-amber-400 peer-checked:text-slate-950 peer-checked:bg-slate-100 hover:text-slate-950 transition-colors">
+                        Усі матчі
+                    </span>
+                </label>
+
+                <label class="cursor-pointer">
+                    <input
+                        type="radio"
+                        name="status"
+                        value="scheduled"
+                        class="sr-only peer"
+                        {% if selected_status == 'scheduled' %}checked{% endif %}
+                        hx-get="{% url 'match_list' %}"
+                        hx-target="#match-list"
+                        hx-include="#match-filters"
+                        hx-trigger="change"
+                    >
+                    <span class="inline-block px-3.5 py-2 font-display text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-slate-600 peer-checked:border-amber-400 peer-checked:text-slate-950 peer-checked:bg-slate-100 hover:text-slate-950 transition-colors">
+                        Заплановані
+                    </span>
+                </label>
+
+                <label class="cursor-pointer">
+                    <input
+                        type="radio"
+                        name="status"
+                        value="finished"
+                        class="sr-only peer"
+                        {% if selected_status == 'finished' %}checked{% endif %}
+                        hx-get="{% url 'match_list' %}"
+                        hx-target="#match-list"
+                        hx-include="#match-filters"
+                        hx-trigger="change"
+                    >
+                    <span class="inline-block px-3.5 py-2 font-display text-xs font-bold uppercase tracking-wider border-b-2 border-transparent text-slate-600 peer-checked:border-amber-400 peer-checked:text-slate-950 peer-checked:bg-slate-100 hover:text-slate-950 transition-colors">
+                        Завершені
+                    </span>
+                </label>
+            </div>
+
+            <div class="flex items-center gap-2.5">
+                <label for="season-filter" class="text-xs font-bold uppercase tracking-wider text-slate-500">Сезон</label>
+                <select
+                    id="season-filter"
+                    name="season"
+                    hx-get="{% url 'match_list' %}"
+                    hx-target="#match-list"
+                    hx-include="#match-filters"
+                    hx-trigger="change"
+                    class="border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-800 focus:border-blue-950 focus:bg-white focus:outline-none"
+                >
+                    <option value="">Усі сезони</option>
+                    {% for season in seasons %}
+                    <option value="{{ season.id }}" {% if selected_season == season.id|stringformat:"s" or selected_season == season.name %}selected{% endif %}>
+                        Сезон {{ season.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </form>
+    </div>
+</div>
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+    <div id="match-list">
+        {% include "club/partials/match_list.html" %}
+    </div>
+</section>
+{% endblock %}

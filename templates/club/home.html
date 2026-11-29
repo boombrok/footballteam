@@ -1,0 +1,291 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}ФК «Південний Буг» (Миколаїв) — Офіційний сайт{% endblock %}
+
+{% block content %}
+<section class="relative bg-slate-950 text-white overflow-hidden">
+    <img
+        src="{% static 'img/stadium-hero.jpg' %}"
+        alt="Центральний міський стадіон, верхнє поле"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+    >
+    <div class="absolute inset-0 hero-editorial-scrim"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 sm:pt-20 pb-10 sm:pb-14">
+        <div class="max-w-3xl">
+            <p class="font-display text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-amber-400">
+                Миколаїв · Аматорська ліга та Кубок області
+            </p>
+            <h1 class="mt-3 font-display text-4xl sm:text-6xl font-bold uppercase tracking-tight leading-[1.02] text-white">
+                ФК «Південний Буг»
+            </h1>
+            <p class="mt-4 text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl">
+                Миколаївська футбольна команда, заснована у 2018 році. Домашні поєдинки проводимо на верхньому полі Центрального міського стадіону.
+            </p>
+            <div class="mt-6 flex flex-wrap items-center gap-6">
+                <a href="{% url 'match_list' %}" class="inline-flex items-center gap-2 bg-amber-400 text-slate-950 px-5 py-2.5 font-display text-sm font-bold uppercase tracking-wider hover:bg-amber-300 transition-colors">
+                    Календар і результати
+                    <span aria-hidden="true">&rarr;</span>
+                </a>
+                <a href="{% url 'squad_list' %}" class="font-display text-sm font-semibold uppercase tracking-wider text-slate-200 border-b border-slate-400 pb-0.5 hover:text-amber-400 hover:border-amber-400 transition-colors">
+                    Заявка на сезон
+                </a>
+            </div>
+        </div>
+    </div>
+
+    {% if next_match %}
+    <div
+        data-match-date="{{ next_match.match_date|date:'c' }}"
+        class="relative bg-slate-950/95 border-t border-slate-800"
+    >
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-center divide-y lg:divide-y-0 lg:divide-x divide-slate-800">
+                <div class="lg:col-span-3 py-4 lg:pr-6">
+                    <p class="font-display text-xs font-bold uppercase tracking-[0.16em] text-amber-400">
+                        Найближчий матч · {{ next_match.season.name }}
+                    </p>
+                    <p class="mt-1 text-sm font-semibold text-white">
+                        {{ next_match.tournament_stage }}
+                    </p>
+                    <p class="mt-0.5 text-xs text-slate-400">
+                        {{ next_match.match_date|date:"d.m.Y, H:i" }} · {{ next_match.stadium }}
+                    </p>
+                </div>
+
+                <div class="lg:col-span-5 py-4 lg:px-6">
+                    <div class="flex items-center justify-between gap-3">
+                        <span class="font-display text-base xl:text-lg font-bold uppercase tracking-wide leading-snug {% if next_match.is_home %}text-white{% else %}text-slate-300{% endif %}">
+                            {{ next_match.home_team }}
+                        </span>
+                        <span class="font-display text-xs font-bold uppercase tracking-widest text-amber-400 px-2 py-0.5 border border-amber-400/50 shrink-0">
+                            VS
+                        </span>
+                        <span class="font-display text-base xl:text-lg font-bold uppercase tracking-wide leading-snug text-right {% if not next_match.is_home %}text-white{% else %}text-slate-300{% endif %}">
+                            {{ next_match.away_team }}
+                        </span>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4 py-4 lg:pl-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <div class="flex-1 min-w-0">
+                        <div data-countdown-grid class="grid grid-cols-4 gap-1.5 text-center">
+                            <div class="bg-slate-900 border border-slate-800 py-1.5 px-1">
+                                <span data-countdown-days class="block font-display text-lg xl:text-xl font-bold text-amber-400 tabular-nums leading-none">00</span>
+                                <span class="text-[10px] uppercase tracking-wider text-slate-400">дн</span>
+                            </div>
+                            <div class="bg-slate-900 border border-slate-800 py-1.5 px-1">
+                                <span data-countdown-hours class="block font-display text-lg xl:text-xl font-bold text-amber-400 tabular-nums leading-none">00</span>
+                                <span class="text-[10px] uppercase tracking-wider text-slate-400">год</span>
+                            </div>
+                            <div class="bg-slate-900 border border-slate-800 py-1.5 px-1">
+                                <span data-countdown-minutes class="block font-display text-lg xl:text-xl font-bold text-amber-400 tabular-nums leading-none">00</span>
+                                <span class="text-[10px] uppercase tracking-wider text-slate-400">хв</span>
+                            </div>
+                            <div class="bg-slate-900 border border-slate-800 py-1.5 px-1">
+                                <span data-countdown-seconds class="block font-display text-lg xl:text-xl font-bold text-amber-400 tabular-nums leading-none">00</span>
+                                <span class="text-[10px] uppercase tracking-wider text-slate-400">сек</span>
+                            </div>
+                        </div>
+                        <p data-countdown-live class="hidden text-center py-2 text-xs font-bold uppercase tracking-wider text-amber-400 bg-slate-900 border border-amber-400/40">
+                            Матч уже розпочався
+                        </p>
+                    </div>
+
+                    <a href="{% url 'match_detail' next_match.pk %}" class="shrink-0 text-center px-3.5 py-2.5 border border-amber-400 text-amber-400 font-display text-xs font-bold uppercase tracking-wider hover:bg-amber-400 hover:text-slate-950 transition-colors whitespace-nowrap">
+                        Матч-центр &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</section>
+
+{% if recent_matches %}
+<section class="bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between py-3 border-b border-slate-200">
+            <h2 class="font-display text-sm font-bold uppercase tracking-wider text-slate-900 border-l-4 border-amber-400 pl-2.5">
+                Останні результати
+            </h2>
+            <a href="{% url 'match_list' %}" class="text-xs font-semibold uppercase tracking-wider text-blue-950 hover:text-amber-600 transition-colors">
+                Увесь календар &rarr;
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200">
+            {% for match in recent_matches %}
+            <a href="{% url 'match_detail' match.pk %}" class="group block py-4 md:px-5 first:md:pl-0 last:md:pr-0 hover:bg-slate-50 transition-colors">
+                <div class="flex items-center justify-between gap-2 text-xs text-slate-500">
+                    <span class="truncate">{{ match.tournament_stage }}</span>
+                    <span class="shrink-0 font-semibold {% if match.result_code == 'win' %}text-emerald-700{% elif match.result_code == 'draw' %}text-amber-700{% else %}text-rose-700{% endif %}">
+                        {{ match.result_label }}
+                    </span>
+                </div>
+
+                <div class="mt-2.5 flex items-center justify-between gap-4">
+                    <div class="space-y-1 min-w-0">
+                        <p class="text-sm font-bold truncate {% if match.is_home %}text-blue-950{% else %}text-slate-800{% endif %}">
+                            {{ match.home_team }}
+                        </p>
+                        <p class="text-sm font-bold truncate {% if not match.is_home %}text-blue-950{% else %}text-slate-800{% endif %}">
+                            {{ match.away_team }}
+                        </p>
+                    </div>
+
+                    <div class="shrink-0 bg-slate-900 text-amber-400 font-display text-lg font-bold tracking-wider px-3 py-1.5 tabular-nums group-hover:bg-blue-950 transition-colors">
+                        {% if match.team_score is not None and match.opponent_score is not None %}
+                            {{ match.home_score }}:{{ match.away_score }}
+                        {% else %}
+                            &mdash;
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="mt-2.5 flex items-center justify-between text-[11px] text-slate-500">
+                    <time datetime="{{ match.match_date|date:'c' }}">{{ match.match_date|date:"d.m.Y" }}</time>
+                    <span class="truncate max-w-[65%]">{{ match.stadium }}</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-8">
+            <div class="flex items-center justify-between pb-3 border-b-2 border-slate-900">
+                <h2 class="font-display text-2xl font-bold uppercase tracking-tight text-slate-900">
+                    Новини клубу
+                </h2>
+                <a href="{% url 'news_list' %}" class="text-xs font-semibold uppercase tracking-wider text-blue-950 hover:text-amber-600 transition-colors">
+                    Архів новин &rarr;
+                </a>
+            </div>
+
+            {% if latest_news %}
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-12 gap-6">
+                {% for article in latest_news %}
+                {% if forloop.first %}
+                <article class="md:col-span-12 grid grid-cols-1 sm:grid-cols-12 bg-white border border-slate-200 group">
+                    <a href="{% url 'news_detail' article.slug %}" class="sm:col-span-5 block relative aspect-[16/10] sm:aspect-auto bg-slate-900 overflow-hidden">
+                        {% if article.image %}
+                        <img src="{{ article.image.url }}" alt="{{ article.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        {% elif article.category == 'match_report' %}
+                        <img src="{% static 'img/match-action.jpg' %}" alt="{{ article.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        {% elif article.category == 'club_news' %}
+                        <img src="{% static 'img/club-pitch.jpg' %}" alt="{{ article.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        {% else %}
+                        <img src="{% static 'img/stadium-hero.jpg' %}" alt="{{ article.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        {% endif %}
+                    </a>
+                    <div class="sm:col-span-7 p-5 sm:p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3 text-xs">
+                                <span class="font-bold uppercase tracking-wider text-amber-600">{{ article.get_category_display }}</span>
+                                <span class="text-slate-300">|</span>
+                                <time datetime="{{ article.published_at|date:'c' }}" class="text-slate-500">{{ article.published_at|date:"d.m.Y" }}</time>
+                            </div>
+                            <h3 class="mt-2 font-display text-xl sm:text-2xl font-bold uppercase leading-snug text-slate-900 group-hover:text-blue-950">
+                                <a href="{% url 'news_detail' article.slug %}">{{ article.title }}</a>
+                            </h3>
+                            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+                                {{ article.summary }}
+                            </p>
+                        </div>
+                        <a href="{% url 'news_detail' article.slug %}" class="mt-4 inline-flex items-center text-xs font-bold uppercase tracking-wider text-blue-950 group-hover:text-amber-600">
+                            Читати далі &rarr;
+                        </a>
+                    </div>
+                </article>
+                {% else %}
+                <article class="md:col-span-6 bg-white border border-slate-200 p-5 flex flex-col justify-between group hover:border-slate-400 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="font-bold uppercase tracking-wider text-amber-600">{{ article.get_category_display }}</span>
+                            <time datetime="{{ article.published_at|date:'c' }}" class="text-slate-500">{{ article.published_at|date:"d.m.Y" }}</time>
+                        </div>
+                        <h3 class="mt-2.5 font-display text-lg font-bold uppercase leading-snug text-slate-900 group-hover:text-blue-950">
+                            <a href="{% url 'news_detail' article.slug %}">{{ article.title }}</a>
+                        </h3>
+                        <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                            {{ article.summary|truncatewords:22 }}
+                        </p>
+                    </div>
+                    <a href="{% url 'news_detail' article.slug %}" class="mt-4 inline-flex items-center text-xs font-bold uppercase tracking-wider text-blue-950 group-hover:text-amber-600">
+                        Детальніше &rarr;
+                    </a>
+                </article>
+                {% endif %}
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <aside class="lg:col-span-4">
+            <div class="bg-white border border-slate-200">
+                <div class="bg-slate-900 text-white px-5 py-3.5 border-b-2 border-amber-400 flex items-center justify-between">
+                    <h2 class="font-display text-base font-bold uppercase tracking-wider">
+                        Бомбардири команди
+                    </h2>
+                    <span class="text-[11px] uppercase tracking-wider text-amber-400 font-semibold">Топ-4</span>
+                </div>
+
+                {% if top_scorers %}
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="bg-slate-100 text-[11px] uppercase tracking-wider text-slate-500 border-b border-slate-200">
+                            <th class="py-2 pl-4 pr-2 text-left font-semibold">№</th>
+                            <th class="py-2 px-2 text-left font-semibold">Гравець</th>
+                            <th class="py-2 px-2 text-center font-semibold" title="Матчі">М</th>
+                            <th class="py-2 px-2 text-center font-semibold" title="Асисти">П</th>
+                            <th class="py-2 pl-2 pr-4 text-right font-semibold text-slate-900" title="Голи">Г</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                        {% for player in top_scorers %}
+                        <tr class="hover:bg-slate-50 transition-colors">
+                            <td class="py-3 pl-4 pr-2 font-display text-base font-bold text-slate-400 tabular-nums">
+                                {{ player.squad_number }}
+                            </td>
+                            <td class="py-3 px-2">
+                                <a href="{% url 'player_detail' player.pk %}" class="font-semibold text-slate-900 hover:text-blue-950 hover:underline block leading-tight">
+                                    {{ player.full_name }}
+                                </a>
+                                <span class="text-[11px] text-slate-500">{{ player.get_position_display }}</span>
+                            </td>
+                            <td class="py-3 px-2 text-center text-slate-600 tabular-nums">{{ player.matches_played }}</td>
+                            <td class="py-3 px-2 text-center text-slate-600 tabular-nums">{{ player.assists }}</td>
+                            <td class="py-3 pl-2 pr-4 text-right font-display text-lg font-bold text-blue-950 tabular-nums">{{ player.goals }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% endif %}
+
+                <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs">
+                    <a href="{% url 'squad_list' %}" class="font-bold uppercase tracking-wider text-blue-950 hover:text-amber-600">
+                        Увесь склад команди &rarr;
+                    </a>
+                    <a href="{% url 'history' %}" class="text-slate-500 hover:text-slate-900">
+                        Історія клубу
+                    </a>
+                </div>
+            </div>
+
+            <div class="mt-6 relative bg-slate-900 text-white border border-slate-800 overflow-hidden">
+                <img src="{% static 'img/club-pitch.jpg' %}" alt="Домашня арена ФК «Південний Буг»" class="w-full h-36 object-cover opacity-50">
+                <div class="p-5 bg-slate-900">
+                    <p class="font-display text-xs font-bold uppercase tracking-widest text-amber-400">Домашня арена</p>
+                    <p class="mt-1 font-display text-lg font-bold uppercase text-white">Центральний міський стадіон</p>
+                    <p class="mt-1 text-xs text-slate-400">Верхнє поле · вул. Спортивна, 1/1, Миколаїв</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+</section>
+{% endblock %}
